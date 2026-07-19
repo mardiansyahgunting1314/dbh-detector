@@ -1,0 +1,36 @@
+# Android / Kotlin
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.ap_
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+*.keystore
+*.jks
+debug.keystore
+google-services.json
+secrets.properties
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
