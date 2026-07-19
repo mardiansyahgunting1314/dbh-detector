@@ -2,29 +2,27 @@ package com.treemonitoring.navigation
 
 sealed class Screen(val route: String) {
     data object Onboarding : Screen("onboarding")
-    data object Login : Screen("login")
-    data object Register : Screen("register")
+    data object Login : Screen("auth/login")
+    data object Register : Screen("auth/register")
     data object Dashboard : Screen("dashboard")
     data object Scan : Screen("scan")
-    data object DetectionResult : Screen("detection_result/{imageUri}") {
-        fun createRoute(imageUri: String) = "detection_result/$imageUri"
+    data object DetectionResult : Screen("scan/result/{treeId}") {
+        fun createRoute(treeId: String) = "scan/result/$treeId"
     }
-    data object TreeList : Screen("tree_list")
-    data object TreeDetail : Screen("tree_detail/{treeId}") {
-        fun createRoute(treeId: String) = "tree_detail/$treeId"
+    data object TreeList : Screen("trees")
+    data object TreeDetail : Screen("trees/{treeId}") {
+        fun createRoute(treeId: String) = "trees/$treeId"
     }
-    data object DbhInput : Screen("dbh_input/{treeId}") {
-        fun createRoute(treeId: String) = "dbh_input/$treeId"
+    data object DbhInput : Screen("trees/{treeId}/dbh") {
+        fun createRoute(treeId: String) = "trees/$treeId/dbh"
     }
-    data object HealthHistory : Screen("health_history/{treeId}") {
-        fun createRoute(treeId: String) = "health_history/$treeId"
+    data object HealthHistory : Screen("trees/{treeId}/health-history") {
+        fun createRoute(treeId: String) = "trees/$treeId/health-history"
     }
-    data object PlotList : Screen("plot_list")
-    data object PlotDetail : Screen("plot_detail/{plotId}") {
-        fun createRoute(plotId: String) = "plot_detail/$plotId"
+    data object PlotList : Screen("plots")
+    data object PlotDetail : Screen("plots/{plotId}") {
+        fun createRoute(plotId: String) = "plots/$plotId"
     }
-    data object GpsWalk : Screen("gps_walk/{plotId}") {
-        fun createRoute(plotId: String) = "gps_walk/$plotId"
-    }
+    data object GpsWalk : Screen("plots/new/gps-walk")
     data object Profile : Screen("profile")
 }
