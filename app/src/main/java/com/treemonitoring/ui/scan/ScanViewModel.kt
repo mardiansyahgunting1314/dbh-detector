@@ -1,11 +1,14 @@
 package com.treemonitoring.ui.scan
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.treemonitoring.data.dummy.DummyTrees
 import com.treemonitoring.data.model.Tree
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 sealed class ScanUiState {
     data object Idle : ScanUiState()
@@ -28,8 +31,11 @@ class ScanViewModel : ViewModel() {
     fun analyzeImage(imageUri: String) {
         _uiState.value = ScanUiState.Analyzing
         _capturedImageUri.value = imageUri
-        val mockResult = DummyTrees.list.random()
-        _uiState.value = ScanUiState.Result(mockResult)
+        viewModelScope.launch {
+            kotlinx.coroutines.delay(1500)
+            val mockResult = DummyTrees.list.random()
+            _uiState.value = ScanUiState.Result(mockResult)
+        }
     }
 
     fun reset() { _uiState.value = ScanUiState.Idle; _capturedImageUri.value = null }
