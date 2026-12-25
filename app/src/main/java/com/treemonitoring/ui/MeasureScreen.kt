@@ -5,9 +5,11 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
@@ -64,10 +66,11 @@ private fun ResultScreen(model: MeasureViewModel, photo: TreePhoto, onSaved: () 
     val cm = model.dbh
     // Back returns to the camera, one step, not out of the measurement.
     BackHandler { model.retake() }
+    val low = typingOnLowScreen()
     Scaffold(
-        topBar = { TitleBar(stringResource(R.string.result), onBack = { model.retake() }) },
+        topBar = { if (!low) TitleBar(stringResource(R.string.result), onBack = { model.retake() }) },
         bottomBar = {
-            Box(Modifier.fillMaxWidth().safeBottom().padding(16.dp, 8.dp), contentAlignment = Alignment.Center) {
+            if (!low) Box(Modifier.fillMaxWidth().safeBottom().padding(16.dp, 8.dp), contentAlignment = Alignment.Center) {
                 Button(
                     onClick = { if (model.save(name, note)) onSaved() }, enabled = cm != null,
                     modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().heightIn(min = 56.dp)
@@ -76,7 +79,7 @@ private fun ResultScreen(model: MeasureViewModel, photo: TreePhoto, onSaved: () 
         }
     ) { padding ->
         TwoPanes(
-            Modifier.padding(padding),
+            Modifier.padding(padding).consumeWindowInsets(padding).imePadding(),
             photo = { high ->
                 TrunkPhoto(
                     photo.file, photo.width.toFloat() / photo.height, model.left, model.right,

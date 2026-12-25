@@ -6,6 +6,16 @@ Bekerja offline, tanpa login, tanpa kartu acuan.
 *An offline Android app that estimates a tree's DBH (trunk diameter at chest height) from one photo.
 The app is available in Indonesian and English.*
 
+<p>
+<img src="docs/screenshots/ponsel-intro.png" width="180" alt="Intro">
+<img src="docs/screenshots/ponsel-kamera.png" width="180" alt="Kamera">
+<img src="docs/screenshots/ponsel-hasil.png" width="180" alt="Hasil DBH">
+<img src="docs/screenshots/ponsel-daftar.png" width="180" alt="Daftar pohon">
+</p>
+<img src="docs/screenshots/tablet-lanskap-hasil.png" width="560" alt="Hasil di tablet">
+
+Batang pada gambar di atas adalah gambar uji, bukan pohon asli.
+
 ## Cara mengukur
 
 1. Berdiri **1 meter** dari batang. Jarak dihitung dari kamera ke sisi depan batang.

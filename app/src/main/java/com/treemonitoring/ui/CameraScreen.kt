@@ -59,6 +59,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -239,7 +240,8 @@ private fun LiveCamera(failed: Boolean, onPhoto: (File, CameraFacts) -> Unit) {
         )
     }
 
-    val finder: @Composable (Modifier) -> Unit = { Finder(view, it) }
+    // One view that moves between the two layouts; adding it twice would crash.
+    val finder = remember { movableContentOf { m: Modifier -> Finder(view, m) } }
     val steps: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (shotFailed) Text(
