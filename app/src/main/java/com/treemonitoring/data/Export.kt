@@ -1,5 +1,7 @@
 package com.treemonitoring.data
 
+import java.io.BufferedInputStream
+import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -17,6 +19,7 @@ import java.util.zip.ZipOutputStream
 
 const val CSV_NAME = "data-pohon.csv"
 const val PHOTO_FOLDER = "foto/"
+private const val STEP = 64 * 1024
 private const val BOM = "\uFEFF"
 private const val HEADER = "no,nama,dbh_cm,jarak_ukur_m,tanggal_jam,catatan,foto,tepi_kiri,tepi_kanan"
 
@@ -60,9 +63,10 @@ fun writeExport(out: OutputStream, trees: List<Tree>, step: (Int) -> Unit): Expo
     val photos = LinkedHashSet<String>()
     val rows = StringBuilder(BOM).append(HEADER).append("\r\n")
     var missing = 0
-    val zip = ZipOutputStream(counted)
+    // Without a buffer the ZIP goes out 512 bytes at a time, which is slow on shared storage.
+    val zip = ZipOutputStream(BufferedOutputStream(counted, STEP))
     // Photos are already compressed.
-    zip.setLevel(Deflater.BEST_SPEED)
+    zip.setLevel(Deflater.NO_COMPRESSION)
     trees.forEachIndexed { i, t ->
         step(i)
         val input = t.photo?.let { try { File(it).inputStream() } catch (e: FileNotFoundException) { null } }
@@ -96,7 +100,8 @@ fun verifyExport(input: InputStream, expected: ExportResult, step: () -> Unit): 
     val photos = LinkedHashSet<String>()
     var rows = -1
     try {
-        val zip = ZipInputStream(seen)
+        val buffered = BufferedInputStream(seen, STEP)
+        val zip = ZipInputStream(buffered)
         while (true) {
             val entry = zip.nextEntry ?: break
             step()
@@ -104,7 +109,7 @@ fun verifyExport(input: InputStream, expected: ExportResult, step: () -> Unit): 
             else { zip.copyInSteps(null, step); photos += entry.name }
         }
         // What follows the last entry counts too.
-        seen.copyInSteps(null, step)
+        buffered.copyInSteps(null, step)
     } catch (e: IOException) {
         return false
     }
@@ -121,7 +126,7 @@ fun csvRows(csv: String): Int {
 }
 
 private fun InputStream.copyInSteps(out: OutputStream?, step: () -> Unit) {
-    val buffer = ByteArray(64 * 1024)
+    val buffer = ByteArray(STEP)
     while (true) {
         val n = read(buffer)
         if (n < 0) return

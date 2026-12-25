@@ -84,7 +84,8 @@ fun TreeListScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onMeasure,
-                icon = { Icon(Icons.Filled.PhotoCamera, null) },
+                // The button hides its text from screen readers, so the icon carries the name.
+                icon = { Icon(Icons.Filled.PhotoCamera, stringResource(R.string.measure_tree)) },
                 text = { Text(stringResource(R.string.measure_tree), style = MaterialTheme.typography.titleMedium) },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary

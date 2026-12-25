@@ -6,6 +6,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.system.ErrnoException
+import android.system.Os
 import android.system.OsConstants
 import android.util.Log
 import androidx.compose.runtime.getValue
@@ -24,7 +25,9 @@ import com.treemonitoring.data.resetAllowed
 import com.treemonitoring.data.verifyExport
 import com.treemonitoring.data.writeExport
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
+import java.io.OutputStream
 import java.util.Date
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -60,6 +63,7 @@ class DataViewModel(app: Application) : AndroidViewModel(app) {
         var kept = false
         try {
             val written = (files.openOutputStream(uri, "wt") ?: throw IOException("no stream")).use {
+                checkSpace(it, trees)
                 writeExport(it, trees) { n -> ensureActive(); progress(n) }
             }
             val good = (files.openInputStream(uri) ?: throw IOException("no stream")).use {
@@ -94,7 +98,10 @@ class DataViewModel(app: Application) : AndroidViewModel(app) {
         folder.mkdirs()
         val file = File(folder, exportName(Date()))
         try {
-            val written = file.outputStream().use { writeExport(it, trees) { n -> ensureActive(); progress(n) } }
+            val written = file.outputStream().use {
+                checkSpace(it, trees)
+                writeExport(it, trees) { n -> ensureActive(); progress(n) }
+            }
             if (!file.inputStream().use { verifyExport(it, written) { ensureActive() } }) throw IOException("bad file")
             val uri = FileProvider.getUriForFile(treeApp, treeApp.packageName + ".files", file)
             withContext(Dispatchers.Main) {
@@ -147,8 +154,22 @@ class DataViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /**
+     * Stops before the storage runs out: once it is truly full, Android's own file service dies
+     * and takes the app with it, so no message could be shown.
+     */
+    private fun checkSpace(out: OutputStream, trees: List<Tree>) {
+        val file = out as? FileOutputStream ?: return
+        val space = try { Os.fstatvfs(file.fd) } catch (e: ErrnoException) { return }
+        val needed = trees.sumOf { t -> t.photo?.let { File(it).length() } ?: 0L } + SPARE_BYTES
+        // Places that do not report their size are simply tried.
+        if (space.f_blocks > 0 && space.f_bavail * space.f_frsize < needed) {
+            throw ErrnoException("checkSpace", OsConstants.ENOSPC)
+        }
+    }
+
     private fun Throwable.isDiskFull(): Boolean =
         generateSequence(this) { it.cause }.any { it is ErrnoException && it.errno == OsConstants.ENOSPC }
 
-    private companion object { const val TAG = "Export" }
+    private companion object { const val TAG = "Export"; const val SPARE_BYTES = 50_000_000L }
 }
