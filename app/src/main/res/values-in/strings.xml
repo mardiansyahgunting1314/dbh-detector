@@ -70,6 +70,6 @@
     <string name="export_first">Ekspor data dulu dengan Simpan ke HP.</string>
     <string name="reset_title">Reset data</string>
     <string name="reset_text">Semua pohon sudah tersimpan di luar aplikasi. Daftar sekarang bisa dikosongkan.</string>
-    <string name="reset_question">Hapus %1$d pohon beserta fotonya dari aplikasi? Data sudah diekspor ke %2$s. Ini tidak dapat dibatalkan.</string>
+    <string name="reset_question">Hapus %1$d pohon beserta fotonya dari aplikasi? Data sudah diekspor ke %2$s, dan file itu tidak ikut terhapus. Ini tidak dapat dibatalkan.</string>
     <string name="reset_done">Semua data pohon dihapus</string>
 </resources>

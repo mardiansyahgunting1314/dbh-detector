@@ -30,6 +30,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,6 +57,7 @@ class DataViewModel(app: Application) : AndroidViewModel(app) {
     fun saveTo(uri: Uri) = run {
         val trees = treeApp.store.trees.value.orEmpty()
         val files = treeApp.contentResolver
+        var kept = false
         try {
             val written = (files.openOutputStream(uri, "wt") ?: throw IOException("no stream")).use {
                 writeExport(it, trees) { n -> ensureActive(); progress(n) }
@@ -67,15 +69,19 @@ class DataViewModel(app: Application) : AndroidViewModel(app) {
             val name = files.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
                 ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: "ZIP"
             val mark = fingerprint(trees)
-            withContext(Dispatchers.Main) {
+            ensureActive()
+            // From here a cancel comes too late: the file stays, so that reset never opens without it.
+            withContext(NonCancellable + Dispatchers.Main) {
                 settings.exportFile = name
                 settings.exportMark = mark
                 savedMark = mark
+                kept = true
+                outcome = Outcome(R.string.export_saved, false, name, written.missingPhotos)
             }
-            Outcome(R.string.export_saved, false, name, written.missingPhotos)
+            outcome
         } catch (e: Exception) {
             // No half file is left that could pass for a backup.
-            try { DocumentsContract.deleteDocument(files, uri) } catch (x: Exception) { Log.w(TAG, "Not deleted", x) }
+            if (!kept) try { DocumentsContract.deleteDocument(files, uri) } catch (x: Exception) { Log.w(TAG, "Not deleted", x) }
             throw e
         }
     }
@@ -131,7 +137,7 @@ class DataViewModel(app: Application) : AndroidViewModel(app) {
                 withContext(Dispatchers.IO, work)
             } catch (e: CancellationException) {
                 done = null
-                outcome = Outcome(R.string.export_cancelled, false)
+                if (outcome == null) outcome = Outcome(R.string.export_cancelled, false)
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Export failed", e)

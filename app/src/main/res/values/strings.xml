@@ -71,6 +71,6 @@
     <string name="export_first">Export the data first with Save to phone.</string>
     <string name="reset_title">Reset data</string>
     <string name="reset_text">All trees are saved outside the app. You can now empty the list.</string>
-    <string name="reset_question">Delete %1$d trees and their photos from the app? They were exported to %2$s. This cannot be undone.</string>
+    <string name="reset_question">Delete %1$d trees and their photos from the app? They were exported to %2$s, and that file stays. This cannot be undone.</string>
     <string name="reset_done">All tree data deleted</string>
 </resources>
