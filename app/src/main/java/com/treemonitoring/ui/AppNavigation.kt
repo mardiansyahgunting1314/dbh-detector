@@ -37,6 +37,7 @@ fun AppNavigation() {
                 message, onMessageShown = { message = 0 },
                 onMeasure = { nav.navigate("measure") },
                 onTree = { nav.navigate("tree/$it") },
+                onData = { nav.navigate("data") },
                 onAbout = { nav.navigate("about") }
             )
         }
@@ -49,6 +50,7 @@ fun AppNavigation() {
                 onDeleted = { message = R.string.deleted; back() }, onBack = back
             )
         }
+        composable("data") { DataScreen(onReset = { message = R.string.reset_done; back() }, onBack = back) }
         composable("about") { AboutScreen(onBack = back) }
     }
 }

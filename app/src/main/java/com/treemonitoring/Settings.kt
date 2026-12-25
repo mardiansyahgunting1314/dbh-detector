@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import java.util.Locale
 
-/** The two choices the app remembers. */
+/** The choices the app remembers, and which data was last saved outside it. */
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
@@ -16,6 +16,15 @@ class Settings(context: Context) {
     var language: String?
         get() = prefs.getString("language", null)
         set(v) = prefs.edit().putString("language", v).apply()
+
+    /** The fingerprint of the trees in the last checked export, and that file's name. */
+    var exportMark: String?
+        get() = prefs.getString("export_mark", null)
+        set(v) = prefs.edit().putString("export_mark", v).apply()
+
+    var exportFile: String?
+        get() = prefs.getString("export_file", null)
+        set(v) = prefs.edit().putString("export_file", v).apply()
 }
 
 /** The same context, in the language chosen in the app. */

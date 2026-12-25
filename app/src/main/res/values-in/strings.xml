@@ -53,4 +53,23 @@
     <string name="libraries">Memakai AndroidX, Jetpack Compose, CameraX, Kotlin, dan Coil (Lisensi Apache 2.0).</string>
     <string name="no_browser">Tidak ada browser di HP ini.</string>
     <string name="version">Versi %1$s</string>
+    <string name="data">Ekspor dan reset</string>
+    <string name="export_title">Ekspor data</string>
+    <string name="export_text">%1$d pohon beserta fotonya, dalam satu ZIP berisi file CSV untuk spreadsheet.</string>
+    <string name="export_empty">Belum ada pohon untuk diekspor.</string>
+    <string name="export_save">Simpan ke HP</string>
+    <string name="export_share">Bagikan</string>
+    <string name="export_working">Mengekspor pohon %1$d dari %2$d…</string>
+    <string name="export_checking">Memeriksa file…</string>
+    <string name="export_saved">Tersimpan dan sudah diperiksa: %1$s</string>
+    <string name="export_ready">Siap dibagikan: %1$s</string>
+    <string name="export_missing">%1$d foto tidak ditemukan; kolom fotonya dikosongkan.</string>
+    <string name="export_cancelled">Ekspor dibatalkan. Tidak ada file yang disimpan.</string>
+    <string name="export_failed">Ekspor gagal. Pilih tempat lain, lalu coba lagi.</string>
+    <string name="export_full">Penyimpanan penuh. Kosongkan sebagian, lalu coba lagi.</string>
+    <string name="export_first">Ekspor data dulu dengan Simpan ke HP.</string>
+    <string name="reset_title">Reset data</string>
+    <string name="reset_text">Semua pohon sudah tersimpan di luar aplikasi. Daftar sekarang bisa dikosongkan.</string>
+    <string name="reset_question">Hapus %1$d pohon beserta fotonya dari aplikasi? Data sudah diekspor ke %2$s. Ini tidak dapat dibatalkan.</string>
+    <string name="reset_done">Semua data pohon dihapus</string>
 </resources>

@@ -91,7 +91,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
 /** A scrolling column that does not stretch over a tablet. */
 @Composable
-private fun Page(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) =
+fun Page(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) =
     Box(modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
@@ -100,7 +100,7 @@ private fun Page(modifier: Modifier, content: @Composable ColumnScope.() -> Unit
     }
 
 @Composable
-private fun Heading(text: Int) = Text(stringResource(text), style = MaterialTheme.typography.titleLarge)
+fun Heading(text: Int) = Text(stringResource(text), style = MaterialTheme.typography.titleLarge)
 
 @Composable
 private fun Steps() {

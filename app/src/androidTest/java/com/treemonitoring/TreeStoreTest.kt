@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.treemonitoring.data.Tree
 import com.treemonitoring.data.TreeStore
+import com.treemonitoring.data.fingerprint
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -28,6 +29,20 @@ class TreeStoreTest {
         assertEquals(0.6, again.trees.value!!.last().right!!, 0.0)
         again.delete(again.trees.value!!.last())
         assertEquals(1, again.trees.value!!.size)
+        assertFalse(photo.exists())
+    }
+
+    @Test fun resetDeletesOnlyWhatWasExported() = runBlocking {
+        val photo = File.createTempFile("tree", ".jpg", context.cacheDir)
+        val store = TreeStore(context, name)
+        store.add(Tree(dbhCm = 21.4, photo = photo.path, measuredAt = 1))
+        val exported = fingerprint(store.trees.value!!)
+        store.add(Tree(dbhCm = 30.0, measuredAt = 2))
+        assertFalse(store.reset(exported))
+        assertEquals(2, store.trees.value!!.size)
+        assertTrue(photo.exists())
+        assertTrue(store.reset(fingerprint(store.trees.value!!)))
+        assertEquals(0, store.trees.value!!.size)
         assertFalse(photo.exists())
     }
 

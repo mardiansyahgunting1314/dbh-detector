@@ -31,6 +31,8 @@ Rumusnya diuji dengan ukuran yang diketahui, tetapi akurasinya di pohon asli bel
 - Tepi batang dicari otomatis dan bisa digeser.
 - Tanpa angka tebakan: jika batang tidak ditemukan, DBH baru muncul setelah kedua garis digeser.
 - Daftar pohon dengan foto, nama atau jenis, dan catatan.
+- Ekspor semua pohon beserta fotonya ke satu ZIP: disimpan ke HP atau dibagikan.
+- Reset data, hanya setelah ekspor tersimpan dan isinya sudah diperiksa.
 - Bahasa Indonesia dan Inggris, bisa diganti di dalam aplikasi.
 - Ponsel dan tablet, potret dan lanskap.
 - Data dan foto hanya disimpan di HP. Aplikasi tidak punya izin internet.
@@ -48,6 +50,16 @@ Sudutnya dihitung dari panjang fokus dan ukuran sensor kamera pada zoom 1x. Jika
 aplikasi mengatakannya dan tidak menampilkan angka. Kodenya ada di
 [`Dbh.kt`](app/src/main/java/com/treemonitoring/measure/Dbh.kt) dan
 [`TrunkEdges.kt`](app/src/main/java/com/treemonitoring/measure/TrunkEdges.kt).
+
+## Ekspor dan reset
+
+Ekspor menghasilkan `DBH-Meter_<tanggal-jam>.zip`, berisi `data-pohon.csv` dan folder `foto/`. Kolom `foto` di CSV
+menunjuk ke file fotonya. CSV memakai UTF-8, pemisah koma, dan desimal titik. Kolom `tepi_kiri` dan `tepi_kanan`
+adalah posisi garis tepi batang, dari 0 sampai 1 lebar foto.
+
+**Reset data** baru aktif setelah **Simpan ke HP** selesai dan file-nya terbaca kembali dengan lengkap.
+Jika ada pohon yang ditambah atau dihapus setelah itu, reset terkunci sampai data diekspor lagi. Berbagi saja
+tidak membuka reset, karena aplikasi tidak bisa memastikan file-nya sampai.
 
 ## Build
 

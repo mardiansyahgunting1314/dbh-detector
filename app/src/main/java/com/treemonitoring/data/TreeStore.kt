@@ -53,6 +53,19 @@ class TreeStore(context: Context, name: String? = "trees.db") {
         withContext(Dispatchers.IO) { t.photo?.let { File(it).delete() } }
     }
 
+    /**
+     * Deletes all trees and their photos, but only when they still are the exported ones.
+     * The tables of version 1 are not shown or exported, so they are left alone.
+     */
+    suspend fun reset(exported: String): Boolean {
+        val gone = write {
+            val now = read()
+            if (resetAllowed(now, exported)) now.also { delete("dbh_trees", null, null) } else null
+        } ?: return false
+        withContext(Dispatchers.IO) { gone.forEach { t -> t.photo?.let { File(it).delete() } } }
+        return true
+    }
+
     private suspend fun <T> write(change: SQLiteDatabase.() -> T): T = withContext(Dispatchers.IO) {
         writes.withLock {
             val d = db.writableDatabase

@@ -54,4 +54,23 @@
     <string name="libraries">Uses AndroidX, Jetpack Compose, CameraX, Kotlin and Coil (Apache License 2.0).</string>
     <string name="no_browser">There is no browser on this phone.</string>
     <string name="version">Version %1$s</string>
+    <string name="data">Export and reset</string>
+    <string name="export_title">Export data</string>
+    <string name="export_text">%1$d trees with their photos, in one ZIP with a CSV file for a spreadsheet.</string>
+    <string name="export_empty">There are no trees to export yet.</string>
+    <string name="export_save">Save to phone</string>
+    <string name="export_share">Share</string>
+    <string name="export_working">Exporting tree %1$d of %2$d…</string>
+    <string name="export_checking">Checking the file…</string>
+    <string name="export_saved">Saved and checked: %1$s</string>
+    <string name="export_ready">Ready to share: %1$s</string>
+    <string name="export_missing">%1$d photos could not be found; their photo column is empty.</string>
+    <string name="export_cancelled">Export cancelled. No file was kept.</string>
+    <string name="export_failed">The export failed. Pick another place and try again.</string>
+    <string name="export_full">The storage is full. Free some space, then try again.</string>
+    <string name="export_first">Export the data first with Save to phone.</string>
+    <string name="reset_title">Reset data</string>
+    <string name="reset_text">All trees are saved outside the app. You can now empty the list.</string>
+    <string name="reset_question">Delete %1$d trees and their photos from the app? They were exported to %2$s. This cannot be undone.</string>
+    <string name="reset_done">All tree data deleted</string>
 </resources>

@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Park
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -62,7 +63,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun TreeListScreen(
     message: Int, onMessageShown: () -> Unit,
-    onMeasure: () -> Unit, onTree: (Long) -> Unit, onAbout: () -> Unit
+    onMeasure: () -> Unit, onTree: (Long) -> Unit, onData: () -> Unit, onAbout: () -> Unit
 ) {
     val trees by treeApp().store.trees.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
@@ -75,6 +76,7 @@ fun TreeListScreen(
     Scaffold(
         topBar = {
             TitleBar(stringResource(R.string.app_name), null) {
+                IconButton(onClick = onData) { Icon(Icons.Filled.Save, stringResource(R.string.data)) }
                 IconButton(onClick = onAbout) { Icon(Icons.Filled.Info, stringResource(R.string.about)) }
             }
         },
