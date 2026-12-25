@@ -1,18 +1,17 @@
 # Tree Monitoring
 
-A native Android application built with Kotlin and Jetpack Compose that empowers farmers and field extension officers to monitor trees, identify plant species, assess plant health, record DBH measurements, and measure land plots using GPS walk.
+An Android UI prototype, built with Kotlin and Jetpack Compose, for an app that helps farmers and field officers monitor trees and land plots.
 
-> **Note:** This is a UI mockup phase. Backend integration is handled separately.
+> **Status: UI mockup.** Every screen runs on dummy data. There is no backend, no plant-recognition model and no real GPS measurement yet.
 
 ---
 
-## Features
+## What the prototype shows
 
-- **Plant Detection** — Identify plant species and assess health status via camera capture or gallery images
-- **DBH Measurement** — Manually record diameter at breast height for large trees
-- **Land Plotting** — Measure land plots using GPS walk recording with automatic area calculation
-- **Health History** — Track health checkups and DBH records over time
-- **Bilingual** — Supports both Bahasa Indonesia and English
+- **Plant scan flow**: capture, analysing and result screens. The result is a random entry from the dummy tree list.
+- **Tree records**: tree list, tree detail, DBH input and health history screens
+- **Plot records**: plot list and detail, plus a GPS walk screen that adds a fixed 5 m per waypoint
+- **Account flow**: onboarding, login, registration and profile screens
 
 ---
 
@@ -55,17 +54,17 @@ app/src/main/java/com/treemonitoring/
 
 | Screen | Description |
 |--------|-------------|
-| Onboarding | 2-page intro with feature highlights |
-| Login / Register | Auth with role selection (Farmer / Extension Officer) |
+| Onboarding | 3-page intro with feature highlights |
+| Login / Register | Mock sign-in and account creation forms |
 | Dashboard | Stats overview, quick actions, recent activity |
-| Scan Plant | Camera/gallery capture with detection result |
+| Scan Plant | Scan flow with a mock detection result |
 | My Trees | List of saved trees with health badges |
 | Tree Detail | Info, health status, and history timeline |
 | DBH Input | Manual diameter/circumference entry |
 | My Plots | List of measured plots |
 | Plot Detail | Plot info, mini map, associated trees |
-| GPS Walk | Record plot perimeter with GPS |
-| Profile | User info, language toggle, theme toggle |
+| GPS Walk | Simulated plot perimeter recording |
+| Profile | User info; language and theme switches (not wired to the app yet) |
 
 ---
 
@@ -81,7 +80,7 @@ app/src/main/java/com/treemonitoring/
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/your-username/tree-monitoring.git
+   git clone https://github.com/mardiansyahgunting1314/tree-monitoring.git
    ```
 
 2. Open the project in Android Studio
@@ -92,12 +91,7 @@ app/src/main/java/com/treemonitoring/
 
 ## Localization
 
-The app supports two languages:
-
-- **Indonesian** (`id`) — default
-- **English** (`en`)
-
-Toggle language in Profile → Settings.
+String resources exist for English (`values/`) and Indonesian (`values-in/`), but the screens still use hardcoded English text, so the language switch has no visible effect yet.
 
 ---
 
@@ -111,9 +105,3 @@ Detailed design documentation is available at:
 ## Contributing
 
 This project is currently in the mockup phase. Design feedback and UI suggestions are welcome.
-
----
-
-## License
-
-[MIT](LICENSE)
