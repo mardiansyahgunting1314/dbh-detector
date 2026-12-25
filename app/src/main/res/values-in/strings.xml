@@ -1,93 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pemantau Pohon</string>
-
-    <!-- Onboarding -->
-    <string name="onboarding_title_1">Pantau Kesehatan Hutan</string>
-    <string name="onboarding_desc_1">Lacak dan pantau kesehatan pohon di area Anda dengan deteksi AI.</string>
-    <string name="onboarding_title_2">Deteksi Bertenaga AI</string>
-    <string name="onboarding_desc_2">Ambil foto dan AI akan menganalisis kesehatan serta mendeteksi penyakit.</string>
-    <string name="onboarding_title_3">Berbasis Komunitas</string>
-    <string name="onboarding_desc_3">Berkolaborasi dengan rimbawan untuk melindungi hutan kota.</string>
-    <string name="onboarding_next">Lanjut</string>
-    <string name="onboarding_get_started">Mulai</string>
-    <string name="onboarding_skip">Lewati</string>
-
-    <!-- Auth -->
-    <string name="welcome_back">Selamat Datang</string>
-    <string name="sign_in_subtitle">Masuk untuk melanjutkan pemantauan</string>
-    <string name="create_account">Buat Akun</string>
-    <string name="register_subtitle">Bergabung dengan komunitas pemantau</string>
-    <string name="email">Email</string>
-    <string name="password">Kata Sandi</string>
-    <string name="full_name">Nama Lengkap</string>
-    <string name="sign_in">Masuk</string>
-    <string name="create_account_btn">Buat Akun</string>
-    <string name="already_have_account">Sudah punya akun? Masuk</string>
-    <string name="no_account">Belum punya akun? Daftar</string>
-
-    <!-- Dashboard -->
-    <string name="dashboard_title">Dasbor</string>
-    <string name="dashboard_subtitle">Ikhtisar pemantauan hutan</string>
-    <string name="total_trees">Total Pohon</string>
-    <string name="total_plots">Plot</string>
-    <string name="healthy">Sehat</string>
-    <string name="critical">Kritis</string>
-    <string name="quick_actions">Aksi Cepat</string>
-    <string name="scan_tree">Pindai Pohon</string>
-    <string name="view_trees">Lihat Pohon</string>
-    <string name="recent_activity">Aktivitas Terbaru</string>
-
-    <!-- Scan -->
-    <string name="scan_title">Pindai Pohon</string>
-    <string name="scan_subtitle">Ambil foto untuk mengidentifikasi spesies dan kesehatan pohon</string>
-    <string name="analyzing">Menganalisis pohon...</string>
-    <string name="capture">Ambil</string>
-    <string name="gallery">Galeri</string>
-    <string name="detection_result">Hasil Deteksi</string>
-    <string name="tree_detected">Pohon Terdeteksi Berhasil</string>
-    <string name="health_analysis">Analisis Kesehatan</string>
-    <string name="view_full_details">Lihat Detail Lengkap</string>
-
-    <!-- Tree -->
-    <string name="tree_inventory">Inventaris Pohon</string>
-    <string name="trees_registered">%d pohon terdaftar</string>
-    <string name="search_trees">Cari pohon...</string>
-    <string name="tree_detail_title">Detail Pohon</string>
-    <string name="dbh_measurements">Ukuran DBH</string>
-    <string name="height">Tinggi</string>
-    <string name="canopy">Kanopi</string>
-    <string name="last_assessed">Terakhir Dinilai</string>
-    <string name="update_dbh">Perbarui Ukuran DBH</string>
-    <string name="health_history">Riwayat Kesehatan</string>
-    <string name="save_measurements">Simpan Ukuran</string>
-
-    <!-- Plot -->
-    <string name="monitoring_plots">Plot Pemantauan</string>
-    <string name="plots_count">%d plot</string>
-    <string name="gps_walk">Jalan GPS</string>
-    <string name="start_gps">Mulai Jalan GPS</string>
-    <string name="mark_waypoint">Tandai Titik</string>
-    <string name="stop_recording">Hentikan Rekaman</string>
-    <string name="start_recording">Mulai Rekaman</string>
-    <string name="reset">Atur Ulang</string>
-    <string name="waypoints">Titik</string>
-    <string name="meters">Meter</string>
-
-    <!-- Profile -->
-    <string name="profile_title">Profil</string>
-    <string name="language">Bahasa</string>
-    <string name="dark_mode">Mode Gelap</string>
-    <string name="logout">Keluar</string>
-
-    <!-- Common -->
     <string name="back">Kembali</string>
-    <string name="retry">Coba Lagi</string>
-    <string name="something_wrong">Terjadi kesalahan</string>
-    <string name="no_data">Tidak ada data</string>
-    <string name="tree_not_found">Pohon tidak ditemukan</string>
-    <string name="plot_not_found">Plot tidak ditemukan</string>
-    <string name="please_fill_fields">Harap isi semua bidang</string>
-    <string name="password_min_length">Kata sandi minimal 6 karakter</string>
-    <string name="map_placeholder">Placeholder SDK Peta</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="save">Simpan</string>
+    <string name="next">Mulai</string>
+    <string name="about">Tentang</string>
+    <string name="measure_tree">Ukur pohon</string>
+    <string name="language">Bahasa</string>
+    <string name="intro_title">Ukur batang dengan satu foto</string>
+    <string name="intro_text">DBH adalah diameter batang setinggi dada, 1,3 m dari tanah.</string>
+    <string name="step_stand">Berdiri 1 meter dari batang</string>
+    <string name="step_height">Pegang HP tegak setinggi dada, 1,3 m</string>
+    <string name="step_aim">Taruh garis di tengah batang, lalu ambil foto</string>
+    <string name="one_metre">1 meter dihitung dari kamera ke sisi depan batang.</string>
+    <string name="fact_offline">Bekerja offline, tanpa internet</string>
+    <string name="fact_no_login">Tanpa akun; data tetap di HP ini</string>
+    <string name="fact_open">Open source</string>
+    <string name="no_trees_title">Belum ada pohon</string>
+    <string name="no_trees_text">Tekan Ukur pohon untuk mulai.</string>
+    <string name="saved">Pohon tersimpan</string>
+    <string name="deleted">Pohon dihapus</string>
+    <string name="unnamed">Pohon %1$d</string>
+    <string name="cm">%1$s cm</string>
+    <string name="about_cm">Sekitar %1$s cm</string>
+    <string name="take_photo">Ambil foto</string>
+    <string name="chest_height">Setinggi dada, 1,3 m</string>
+    <string name="light">Lampu</string>
+    <string name="camera_denied">Aplikasi perlu kamera untuk mengukur batang. Izinkan di pengaturan HP.</string>
+    <string name="open_settings">Buka pengaturan</string>
+    <string name="camera_failed">Kamera tidak menyala. Tutup aplikasi lain yang memakainya, lalu coba lagi.</string>
+    <string name="camera_unknown">HP ini tidak memberi data lebar pandang kameranya, jadi diameter tidak bisa dihitung di sini.</string>
+    <string name="shot_failed">Foto gagal diambil. Coba lagi.</string>
+    <string name="working">Mencari batang…</string>
+    <string name="result">Periksa tepi batang</string>
+    <string name="result_ok">Apakah kedua garis pas di tepi batang? Geser garisnya jika belum.</string>
+    <string name="result_none">Batang tidak ditemukan</string>
+    <string name="result_none_text">Ulangi foto dengan batang di tengah dan latar yang polos, atau geser kedua garis ke tepi batang.</string>
+    <string name="drag_both">Geser kedua garis untuk melihat diameternya.</string>
+    <string name="estimate">DBH, perkiraan pada jarak 1 meter</string>
+    <string name="retake">Ulangi foto</string>
+    <string name="name_label">Nama atau jenis pohon (opsional)</string>
+    <string name="note_label">Catatan (opsional)</string>
+    <string name="photo_lines">Foto batang dengan garis di tiap tepinya</string>
+    <string name="tree_photo">Foto pohon</string>
+    <string name="delete_question">Hapus pohon ini beserta fotonya? Ini tidak dapat dibatalkan.</string>
+    <string name="accuracy_title">Seberapa akurat?</string>
+    <string name="accuracy_text">Hasilnya perkiraan. Berdiri 10 cm terlalu dekat atau jauh mengubahnya sekitar 10%. Untuk angka pasti, pakai pita ukur.</string>
+    <string name="how_title">Cara mengukur</string>
+    <string name="made_by">Dibuat oleh Mardiansyah Gunting</string>
+    <string name="license">Lisensi MIT</string>
+    <string name="libraries">Memakai AndroidX, Jetpack Compose, CameraX, Kotlin, dan Coil (Lisensi Apache 2.0).</string>
+    <string name="no_browser">Tidak ada browser di HP ini.</string>
+    <string name="version">Versi %1$s</string>
 </resources>

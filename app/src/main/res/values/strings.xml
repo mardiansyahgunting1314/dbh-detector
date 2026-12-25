@@ -1,93 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tree Monitor</string>
-
-    <!-- Onboarding -->
-    <string name="onboarding_title_1">Monitor Forest Health</string>
-    <string name="onboarding_desc_1">Track and monitor the health of trees using AI-powered detection.</string>
-    <string name="onboarding_title_2">AI-Powered Detection</string>
-    <string name="onboarding_desc_2">Snap a photo and our AI will analyze its health and detect diseases.</string>
-    <string name="onboarding_title_3">Community Driven</string>
-    <string name="onboarding_desc_3">Collaborate with foresters and conservationists to protect urban forests.</string>
-    <string name="onboarding_next">Next</string>
-    <string name="onboarding_get_started">Get Started</string>
-    <string name="onboarding_skip">Skip</string>
-
-    <!-- Auth -->
-    <string name="welcome_back">Welcome Back</string>
-    <string name="sign_in_subtitle">Sign in to continue monitoring</string>
-    <string name="create_account">Create Account</string>
-    <string name="register_subtitle">Join the monitoring community</string>
-    <string name="email">Email</string>
-    <string name="password">Password</string>
-    <string name="full_name">Full Name</string>
-    <string name="sign_in">Sign In</string>
-    <string name="create_account_btn">Create Account</string>
-    <string name="already_have_account">Already have an account? Sign In</string>
-    <string name="no_account">Don\'t have an account? Register</string>
-
-    <!-- Dashboard -->
-    <string name="dashboard_title">Dashboard</string>
-    <string name="dashboard_subtitle">Forest monitoring overview</string>
-    <string name="total_trees">Total Trees</string>
-    <string name="total_plots">Plots</string>
-    <string name="healthy">Healthy</string>
-    <string name="critical">Critical</string>
-    <string name="quick_actions">Quick Actions</string>
-    <string name="scan_tree">Scan Tree</string>
-    <string name="view_trees">View Trees</string>
-    <string name="recent_activity">Recent Activity</string>
-
-    <!-- Scan -->
-    <string name="scan_title">Scan Tree</string>
-    <string name="scan_subtitle">Take a photo to identify tree species and health</string>
-    <string name="analyzing">Analyzing tree...</string>
-    <string name="capture">Capture</string>
-    <string name="gallery">Gallery</string>
-    <string name="detection_result">Detection Result</string>
-    <string name="tree_detected">Tree Detected Successfully</string>
-    <string name="health_analysis">Health Analysis</string>
-    <string name="view_full_details">View Full Details</string>
-
-    <!-- Tree -->
-    <string name="tree_inventory">Tree Inventory</string>
-    <string name="trees_registered">%d trees registered</string>
-    <string name="search_trees">Search trees...</string>
-    <string name="tree_detail_title">Tree Detail</string>
-    <string name="dbh_measurements">DBH Measurements</string>
-    <string name="height">Height</string>
-    <string name="canopy">Canopy</string>
-    <string name="last_assessed">Last Assessed</string>
-    <string name="update_dbh">Update DBH Measurements</string>
-    <string name="health_history">Health History</string>
-    <string name="save_measurements">Save Measurements</string>
-
-    <!-- Plot -->
-    <string name="monitoring_plots">Monitoring Plots</string>
-    <string name="plots_count">%d plots</string>
-    <string name="gps_walk">GPS Walk</string>
-    <string name="start_gps">Start GPS Walk</string>
-    <string name="mark_waypoint">Mark Waypoint</string>
-    <string name="stop_recording">Stop Recording</string>
-    <string name="start_recording">Start Recording</string>
-    <string name="reset">Reset</string>
-    <string name="waypoints">Waypoints</string>
-    <string name="meters">Meters</string>
-
-    <!-- Profile -->
-    <string name="profile_title">Profile</string>
-    <string name="language">Language</string>
-    <string name="dark_mode">Dark Mode</string>
-    <string name="logout">Logout</string>
-
-    <!-- Common -->
+    <string name="app_name" translatable="false">Tree Monitor</string>
     <string name="back">Back</string>
-    <string name="retry">Retry</string>
-    <string name="something_wrong">Something went wrong</string>
-    <string name="no_data">No data available</string>
-    <string name="tree_not_found">Tree not found</string>
-    <string name="plot_not_found">Plot not found</string>
-    <string name="please_fill_fields">Please fill in all fields</string>
-    <string name="password_min_length">Password must be at least 6 characters</string>
-    <string name="map_placeholder">Map SDK placeholder</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="next">Start</string>
+    <string name="about">About</string>
+    <string name="measure_tree">Measure a tree</string>
+    <string name="language">Language</string>
+    <string name="intro_title">Measure a trunk with one photo</string>
+    <string name="intro_text">DBH is the trunk\'s diameter at chest height, 1.3 m above the ground.</string>
+    <string name="step_stand">Stand 1 metre from the trunk</string>
+    <string name="step_height">Hold the phone upright at chest height, 1.3 m</string>
+    <string name="step_aim">Put the line on the middle of the trunk, then take the photo</string>
+    <string name="one_metre">1 metre is counted from the camera to the front of the trunk.</string>
+    <string name="fact_offline">Works offline, without internet</string>
+    <string name="fact_no_login">No account; your data stays on this phone</string>
+    <string name="fact_open">Open source</string>
+    <string name="no_trees_title">No trees yet</string>
+    <string name="no_trees_text">Press Measure a tree to begin.</string>
+    <string name="saved">Tree saved</string>
+    <string name="deleted">Tree deleted</string>
+    <string name="unnamed">Tree %1$d</string>
+    <string name="cm">%1$s cm</string>
+    <string name="about_cm">About %1$s cm</string>
+    <string name="take_photo">Take the photo</string>
+    <string name="chest_height">Chest height, 1.3 m</string>
+    <string name="light">Light</string>
+    <string name="camera_denied">The app needs the camera to measure a trunk. Allow it in the phone settings.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="camera_failed">The camera did not start. Close other apps that use it, then try again.</string>
+    <string name="camera_unknown">This phone does not say how wide its camera sees, so a diameter cannot be worked out here.</string>
+    <string name="shot_failed">The photo was not taken. Try again.</string>
+    <string name="working">Looking for the trunk…</string>
+    <string name="result">Check the edges</string>
+    <string name="result_ok">Do both lines touch the trunk\'s edges? Drag a line if not.</string>
+    <string name="result_none">The trunk was not found</string>
+    <string name="result_none_text">Retake the photo with the trunk in the middle and a plain background, or drag both lines to its edges.</string>
+    <string name="drag_both">Drag both lines to see the diameter.</string>
+    <string name="estimate">DBH, estimated at 1 metre</string>
+    <string name="retake">Retake photo</string>
+    <string name="name_label">Tree name or species (optional)</string>
+    <string name="note_label">Note (optional)</string>
+    <string name="photo_lines">Photo of the trunk with a line on each edge</string>
+    <string name="tree_photo">Photo of the tree</string>
+    <string name="delete_question">Delete this tree and its photo? This cannot be undone.</string>
+    <string name="accuracy_title">How accurate is it?</string>
+    <string name="accuracy_text">The result is an estimate. Standing 10 cm too close or too far changes it by about 10%. For exact numbers, use a measuring tape.</string>
+    <string name="how_title">How to measure</string>
+    <string name="made_by">Made by Mardiansyah Gunting</string>
+    <string name="license">MIT License</string>
+    <string name="libraries">Uses AndroidX, Jetpack Compose, CameraX, Kotlin and Coil (Apache License 2.0).</string>
+    <string name="no_browser">There is no browser on this phone.</string>
+    <string name="version">Version %1$s</string>
 </resources>
